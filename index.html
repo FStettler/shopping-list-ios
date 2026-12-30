@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compras</title>
+  <meta name="description" content="Lista de compras">
+  <meta name="theme-color" content="#0e1f1a">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Compras">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pantalla principal -->
+  <main class="view home" id="view-home">
+    <h1>Compras</h1>
+    <nav class="tiles">
+      <button class="tile tile-current" id="open-current" hidden>
+        <span class="tile-number" id="current-count"></span>
+        <span class="tile-label" id="current-label"></span>
+        <span class="tile-action">Seguir con la lista</span>
+      </button>
+      <button class="tile" id="open-new">
+        <span class="tile-label">Nueva lista</span>
+        <span class="tile-note">Empezar desde cero</span>
+      </button>
+      <button class="tile" id="open-saved">
+        <span class="tile-label">Productos guardados</span>
+        <span class="tile-note" id="saved-note"></span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Lista de compras y productos guardados comparten esta pantalla -->
+  <main class="view" id="view-items" hidden>
+    <header class="bar">
+      <button class="icon-button" id="back" aria-label="Volver al inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 id="items-title"></h2>
+    </header>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="new-name" type="text" maxlength="80" placeholder="Agregar producto" aria-label="Nombre del producto"
+        autocapitalize="sentences" autocorrect="on" spellcheck="true" autocomplete="off" enterkeyhint="done">
+      <div class="stepper" id="new-stepper">
+        <button type="button" data-step="-1" aria-label="Menos cantidad">−</button>
+        <output id="new-qty" aria-label="Cantidad">1</output>
+        <button type="button" data-step="1" aria-label="Más cantidad">+</button>
+      </div>
+      <button class="add" aria-label="Agregar a la lista">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </form>
+
+    <div class="scroller" id="scroller">
+      <ul class="items" id="pending"></ul>
+      <ul class="items done" id="done" aria-label="Comprados"></ul>
+      <p class="empty" id="empty"></p>
+      <p class="hint" id="hint"></p>
+    </div>
+
+    <footer class="footer" id="saved-footer">
+      <button class="primary" id="create-list">Crear lista</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button id="toast-undo">Deshacer</button>
+  </div>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">¿Reemplazar la lista actual?</h2>
+      <p id="confirm-text"></p>
+      <button class="primary" value="ok">Reemplazar lista</button>
+      <button class="secondary" value="cancel">Cancelar</button>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
